@@ -2,7 +2,7 @@
 {
     public class ViewInstalledPrintersResponse
     {
-        public required string Name { get; set; }
+        public required string PrinterName { get; set; }
  
     }
 }

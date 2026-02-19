@@ -9,5 +9,7 @@ namespace PrintBridge.Host.Architecture.Core.Application.Printer
 
         Task PrintTextAsync(PrintTextRequest request);
 
+        Task PrintPdfAsync(PrintPdfRequest request);
+
     }
 }

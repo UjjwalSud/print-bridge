@@ -1,0 +1,28 @@
+﻿<UserControl x:Class="PrintBridge.Testing.Components.PrintOptions.PlainTextPrintControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PrintBridge.Testing.Components.PrintOptions"
+             mc:Ignorable="d" 
+             >
+    <StackPanel Margin="20">
+
+        <TextBlock Text="Enter Text to Print:"
+                   
+                   Margin="0,0,0,10"/>
+
+        <TextBox x:Name="PlainTextBox"
+                 Height="150"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"/>
+
+        <Button Content="Print Text"
+                Width="120"
+                
+                
+                Margin="0,15,0,0"
+                Click="PrintText_Click"/>
+    </StackPanel>
+</UserControl>

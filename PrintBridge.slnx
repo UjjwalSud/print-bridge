@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="PrintBridge.Host/PrintBridge.Host.csproj" Id="dddc0024-5a89-4ae1-a1c3-502f744a061b" />
+  <Project Path="PrintBridge.Testing/PrintBridge.Testing.csproj" Id="529841b4-b9c3-4a2f-9230-84423dd0f552" />
 </Solution>

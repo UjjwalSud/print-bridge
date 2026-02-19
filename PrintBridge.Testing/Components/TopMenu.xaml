@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="PrintBridge.Testing.Components.TopMenu"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="70" d:DesignWidth="900">
+
+    <UserControl.Resources>
+
+        <!-- Colors (easy to tweak) -->
+        <SolidColorBrush x:Key="HeaderBg" Color="#0B1B4D"/>
+        <SolidColorBrush x:Key="HeaderBorder" Color="#1E2D66"/>
+
+
+        
+
+        <!-- Modern button style -->
+      
+
+        <!-- Small pill badge style -->
+         
+
+    </UserControl.Resources>
+
+    <Border Background="{StaticResource HeaderBg}"
+            BorderBrush="{StaticResource HeaderBorder}"
+            BorderThickness="0,0,0,1"
+            Padding="14"
+            SnapsToDevicePixels="True">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- App title / area -->
+            <StackPanel Grid.Column="0" Orientation="Vertical" VerticalAlignment="Center">
+                <TextBlock Text="PrintBridge"
+                           Foreground="White"
+                           FontSize="16"
+                           FontWeight="Bold"/>
+                <TextBlock Text="Testing Console"
+                           Foreground="#B8C2FF"
+                           FontSize="11"
+                           Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Buttons -->
+            <StackPanel Grid.Column="2"
+                        Orientation="Horizontal"
+                        VerticalAlignment="Center">
+
+                <Button Style="{StaticResource TopMenuButton}"
+                        Content="Print Plain Text"
+                        Click="ShowTextPanel_Click"/>
+
+                <Button Style="{StaticResource TopMenuButton}"
+                        Content="Print PDF"
+                        Click="ShowPdfPanel_Click"/>
+            </StackPanel>
+
+            
+            
+
+        </Grid>
+    </Border>
+</UserControl>

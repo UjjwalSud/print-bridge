@@ -35,6 +35,12 @@ namespace PrintBridge.Host.Architecture.Infrastructure
                 return Results.Ok(new { success = true });
             });
 
+            app.MapPost("/print/pdf", async (PrintPdfRequest request, IPrinterService printerService) =>
+            {
+                await printerService.PrintPdfAsync(request);
+                return Results.Ok(new { success = true });
+            });
+
             return app;
         }
     }

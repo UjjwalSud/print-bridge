@@ -1,4 +1,5 @@
-﻿using PrintBridge.Host.Architecture.Core.Application.Helper;
+﻿using PdfiumViewer;
+using PrintBridge.Host.Architecture.Core.Application.Helper;
 using PrintBridge.Host.Architecture.Core.Application.Printer;
 using PrintBridge.Host.Architecture.Core.Application.Printer.Models.Request;
 using PrintBridge.Host.Architecture.Core.Application.Printer.Models.Response;
@@ -20,7 +21,7 @@ namespace PrintBridge.Host.Architecture.Infrastructure.Printer
             var printerList = PrinterSettings.InstalledPrinters.Cast<string>()
                 .Select(p => new ViewInstalledPrintersResponse
                 {
-                    Name = p,
+                    PrinterName = p,
                 }).ToList();
 
 
@@ -80,7 +81,37 @@ namespace PrintBridge.Host.Architecture.Infrastructure.Printer
                     e.HasMorePages = content.Length > 0;
                 };
 
+                if (!doc.PrinterSettings.IsValid)
+                    throw new InvalidOperationException($"Printer '{request.PrinterName}' is not valid on this machine.");
+
                 doc.Print();
+            });
+        }
+
+        public Task PrintPdfAsync(PrintPdfRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.PrinterName))
+                throw new ArgumentException("PrinterName is required.");
+
+            if (request.Data is null || request.Data.Length == 0)
+                throw new ArgumentException("Data is required.");
+
+            return Task.Run(() =>
+            {
+                using var stream = new MemoryStream(request.Data);
+                using var pdf = PdfDocument.Load(stream);
+
+                using var printDoc = pdf.CreatePrintDocument();
+
+                if (!string.IsNullOrWhiteSpace(request.DocumentTitle))
+                    printDoc.DocumentName = request.DocumentTitle;
+
+                printDoc.PrinterSettings.PrinterName = request.PrinterName;
+
+                if (!printDoc.PrinterSettings.IsValid)
+                    throw new InvalidOperationException($"Printer '{request.PrinterName}' is not valid on this machine.");
+
+                printDoc.Print();
             });
         }
     }
